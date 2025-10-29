@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1a1a1a;
+    color: white;
+    line-height: 1.6;
+}
+
+/* Header styles */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* Gallery container using Flexbox */
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Album item styles */
+.album-item {
+    background-color: #2a2a2a;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover effect - scale images */
+.album-item:hover {
+    transform: scale(1.05);
+}
+
+.album-item img {
+    width: 100%;
+    max-width: 250px;
+    height: 250px;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.album-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Album info */
+.album-info {
+    margin-top: 15px;
+}
+
+.album-info h3 {
+    font-size: 1.3em;
+    margin-bottom: 5px;
+    color: #f0f0f0;
+}
+
+.album-info p {
+    color: #bbb;
+    font-size: 1em;
+}
+
+/* Media Queries for Responsive Design */
+
+/* Large screens - 2 columns */
+@media (min-width: 768px) {
+    .gallery-container {
+        justify-content: space-around;
+    }
+    
+    .album-item {
+        flex: 0 1 calc(50% - 30px);
+        max-width: 300px;
+    }
+}
+
+/* Small screens - 1 column */
+@media (max-width: 767px) {
+    .gallery-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .album-item {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    header p {
+        font-size: 1em;
+    }
+}
